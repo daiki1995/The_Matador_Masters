@@ -1,0 +1,598 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: sans-serif;
+}
+
+#game-container {
+    width: 1000px; /* 800px -> 1000px に拡大 */
+    height: 700px; /* 600px -> 700px に拡大 */
+    border: 5px solid #a00;
+    background-color: #d8c39d; /* 砂の色 */
+    position: relative;
+    overflow: hidden;
+}
+
+#arena {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+#matador {
+    position: absolute;
+    right: 150px; /* 100px -> 150px により右側に配置 */
+    bottom: 50px;
+    width: 100px;
+    height: 140px;
+}
+
+.matador-hat {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 2px;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+}
+
+.matador-head {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 8px;
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.3));
+}
+
+.matador-body {
+    position: relative;
+    width: 100%;
+    height: 90px;
+}
+
+.torso {
+    width: 40px;
+    height: 50px;
+    background: linear-gradient(45deg, #8B4513, #A0522D);
+    border-radius: 20px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+.vest {
+    width: 30px;
+    height: 35px;
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    border-radius: 15px;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.buttons {
+    width: 4px;
+    height: 4px;
+    background: #FF6B35;
+    border-radius: 50%;
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    box-shadow: 0 8px 0 #FF6B35, 0 16px 0 #FF6B35;
+}
+
+.arms {
+    position: absolute;
+    top: 15px;
+    width: 100%;
+}
+
+.arm {
+    width: 25px;
+    height: 6px;
+    background: linear-gradient(45deg, #D2691E, #CD853F);
+    border-radius: 3px;
+    position: absolute;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.left-arm {
+    left: 5px;
+    transform: rotate(-45deg);
+}
+
+.right-arm {
+    right: 5px;
+    transform: rotate(45deg);
+}
+
+.legs {
+    position: absolute;
+    bottom: -35px;
+    width: 100%;
+}
+
+.leg {
+    width: 12px;
+    height: 30px;
+    background: linear-gradient(180deg, #8B4513, #654321);
+    border-radius: 6px;
+    position: absolute;
+    box-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+.left-leg {
+    left: 38px;
+}
+
+.right-leg {
+    right: 38px;
+}
+
+.cape {
+    position: absolute;
+    right: -25px;
+    top: 40px;
+    width: 50px;
+    height: 70px;
+    transform-origin: top left;
+    transition: transform 0.3s ease;
+}
+
+.cape-wave {
+    animation: capeWave 0.5s ease-in-out;
+}
+
+@keyframes capeWave {
+    0% { 
+        transform: rotate(0deg) scaleX(1); 
+        filter: hue-rotate(0deg);
+    }
+    25% { 
+        transform: rotate(-15deg) scaleX(1.2); 
+        filter: hue-rotate(20deg);
+    }
+    50% { 
+        transform: rotate(-25deg) scaleX(1.4); 
+        filter: hue-rotate(40deg);
+    }
+    75% { 
+        transform: rotate(-15deg) scaleX(1.2); 
+        filter: hue-rotate(20deg);
+    }
+    100% { 
+        transform: rotate(0deg) scaleX(1); 
+        filter: hue-rotate(0deg);
+    }
+}
+
+.cape-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #DC143C, #8B0000, #DC143C);
+    border-radius: 0 15px 25px 5px;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+    position: relative;
+}
+
+.cape-decoration {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    height: 2px;
+    background: #FFD700;
+    border-radius: 1px;
+    box-shadow: 0 8px 0 #FFD700, 0 16px 0 #FFD700;
+}
+
+#bull {
+    position: absolute;
+    left: -100px;
+    bottom: 40px;
+    width: 120px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transform: scaleX(-1);
+}
+
+.bull-head {
+    position: relative;
+    z-index: 2;
+}
+
+.bull-horns {
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: -5px;
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.5));
+}
+
+.bull-face {
+    font-size: 52px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+    filter: brightness(1.1);
+}
+
+.bull-body-main {
+    width: 80px;
+    height: 40px;
+    background: linear-gradient(45deg, #8B4513, #A0522D);
+    border-radius: 20px;
+    position: absolute;
+    bottom: 25px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+}
+
+.bull-spots {
+    width: 15px;
+    height: 15px;
+    background: #654321;
+    border-radius: 50%;
+    position: absolute;
+    top: 8px;
+    left: 20px;
+    box-shadow: 25px 5px 0 #654321, 15px -3px 0 #654321;
+}
+
+.bull-legs {
+    position: absolute;
+    bottom: 0;
+    width: 80px;
+    left: 20px;
+}
+
+.bull-leg {
+    width: 8px;
+    height: 20px;
+    background: linear-gradient(180deg, #8B4513, #654321);
+    border-radius: 4px;
+    position: absolute;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+}
+
+.bull-leg:nth-child(1) { left: 10px; }
+.bull-leg:nth-child(2) { left: 25px; }
+.bull-leg:nth-child(3) { right: 25px; }
+.bull-leg:nth-child(4) { right: 10px; }
+
+.bull-effect {
+    position: absolute;
+    left: -40px;
+    top: 10px;
+    font-size: 16px;
+    opacity: 0.8;
+    animation: smoke 0.6s infinite alternate;
+    transform: scaleX(-1);
+}
+
+@keyframes smoke {
+    0% { 
+        transform: scaleX(-1) translateX(0) scale(1); 
+        opacity: 0.8; 
+    }
+    100% { 
+        transform: scaleX(-1) translateX(-15px) scale(1.3); 
+        opacity: 0.4; 
+    }
+}
+
+.bull-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: #FF4500;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    margin-top: 8px;
+    transform: scaleX(-1);
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: 10px;
+    backdrop-filter: blur(2px);
+}
+
+#ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    font-size: 18px; /* フォントサイズを少し大きく */
+    color: #8B4513;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+#ui div {
+    margin-bottom: 10px;
+    background: rgba(255,255,255,0.8);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border-left: 4px solid #DC143C;
+}
+
+#message {
+    position: absolute;
+    top: 40%; /* 50% -> 40% により少し上に調整 */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.5em;
+    color: gold;
+    text-shadow: 3px 3px 6px #000, 0 0 20px rgba(255, 215, 0, 0.8); /* より強いシャドウ効果 */
+    z-index: 10;
+    text-align: center;
+    width: 90%;
+    max-width: 800px;
+    background: rgba(0, 0, 0, 0.3); /* 背景を少し暗くして視認性向上 */
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes fadeOut {
+    0% { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+    100% { 
+        opacity: 0; 
+        transform: translateY(-20px); 
+    }
+}
+
+@keyframes timingPulse {
+    0% { 
+        opacity: 0.3; 
+        transform: scale(1);
+    }
+    100% { 
+        opacity: 0.6; 
+        transform: scale(1.05);
+    }
+}
+
+/* ジャンプアニメーション */
+.jumping {
+    animation: jump 0.6s ease-in-out;
+}
+
+@keyframes jump {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-40px); }
+    100% { transform: translateY(0); }
+}
+
+/* 怒り牛のスタイル */
+.angry-bull {
+    filter: hue-rotate(0deg) saturate(1.5) brightness(1.2);
+    animation: angryShake 0.2s infinite alternate;
+}
+
+.angry-bull .bull-face {
+    color: #FF4500;
+    text-shadow: 0 0 10px #FF6B35, 3px 3px 6px rgba(0,0,0,0.5);
+}
+
+.angry-bull .bull-effect {
+    font-size: 20px;
+    animation: angrySmoke 0.3s infinite alternate;
+}
+
+@keyframes angryShake {
+    0% { transform: scaleX(-1) translateY(0); }
+    100% { transform: scaleX(-1) translateY(-2px); }
+}
+
+@keyframes angrySmoke {
+    0% { 
+        transform: scaleX(-1) translateX(0) scale(1);
+        opacity: 1;
+    }
+    100% { 
+        transform: scaleX(-1) translateX(-20px) scale(1.5);
+        opacity: 0.6;
+    }
+}
+
+#action-button, #jump-button {
+    position: absolute;
+    bottom: 30px; /* 20px -> 30px に調整 */
+    font-size: 16px;
+    padding: 12px 24px; /* パディングを少し大きく */
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+#action-button {
+    left: 30px; /* 20px -> 30px に調整 */
+    background: linear-gradient(45deg, #DC143C, #B22222);
+    color: white;
+}
+
+#jump-button {
+    left: 220px; /* 200px -> 220px に調整 */
+    background: linear-gradient(45deg, #32CD32, #228B22);
+    color: white;
+}
+
+#action-button:hover, #jump-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+#action-button:active, #jump-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* スタート画面のスタイル */
+#start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2c1810, #8B4513, #D2691E);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.start-content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    border: 2px solid #FFD700;
+    max-width: 600px;
+    animation: fadeInScale 0.8s ease-out;
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.start-content h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #8B4513;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+}
+
+.game-description {
+    font-size: 1.2em;
+    color: #654321;
+    margin-bottom: 30px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.instructions {
+    background: linear-gradient(45deg, #FFF8DC, #F5E6D3);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    border-left: 5px solid #DC143C;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.instructions h3 {
+    color: #8B4513;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    text-align: center;
+}
+
+.instructions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.instructions li {
+    background: rgba(255, 255, 255, 0.7);
+    margin: 8px 0;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border-left: 3px solid #FFD700;
+    font-size: 0.95em;
+    color: #654321;
+    transition: all 0.3s ease;
+}
+
+.instructions li:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.start-btn {
+    background: linear-gradient(45deg, #DC143C, #B22222);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3em;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(220, 20, 60, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.start-btn:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.start-btn:hover:before {
+    width: 300px;
+    height: 300px;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(220, 20, 60, 0.6);
+    background: linear-gradient(45deg, #FF1493, #DC143C);
+}
+
+.start-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(220, 20, 60, 0.4);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .start-content {
+        padding: 30px 25px;
+        margin: 20px;
+    }
+    
+    .start-content h1 {
+        font-size: 2em;
+    }
+    
+    .game-description {
+        font-size: 1em;
+    }
+    
+    .instructions {
+        padding: 20px;
+    }
+    
+    .start-btn {
+        font-size: 1.1em;
+        padding: 12px 30px;
+    }
+}

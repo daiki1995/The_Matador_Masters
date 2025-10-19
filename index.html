@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ザ・マタドール・マスターズ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- スタート画面 -->
+        <div id="start-screen">
+            <div class="start-content">
+                <h1>🐂 マタドール・マスターズ 🎩</h1>
+                <p class="game-description">突進してくる牛を華麗にかわしましょう！</p>
+                
+                <div class="instructions">
+                    <h3>📝 操作方法</h3>
+                    <ul>
+                        <li><strong>スペースキー</strong> または <strong>マントボタン</strong> でマント振り</li>
+                        <li><strong>↑キー</strong> でジャンプアクション</li>
+                        <li>通常牛：マントでかわす タイミングが重要！</li>
+                        <li>🔥怒り牛：ジャンプで避ける 踏み潰される前に！</li>
+                        <li>ラウンドが進むと速度アップ＆難易度上昇</li>
+                    </ul>
+                </div>
+                
+                <button id="start-game-btn" class="start-btn">ゲーム開始</button>
+            </div>
+        </div>
+
+        <div id="arena">
+            <div id="matador">
+                <div class="matador-hat">🎩</div>
+                <div class="matador-head">👤</div>
+                <div class="matador-body">
+                    <div class="torso">
+                        <div class="vest"></div>
+                        <div class="buttons"></div>
+                    </div>
+                    <div class="arms">
+                        <div class="arm left-arm"></div>
+                        <div class="arm right-arm"></div>
+                    </div>
+                    <div class="legs">
+                        <div class="leg left-leg"></div>
+                        <div class="leg right-leg"></div>
+                    </div>
+                </div>
+                <div class="cape" id="cape">
+                    <div class="cape-inner"></div>
+                    <div class="cape-decoration"></div>
+                </div>
+            </div>
+            <div id="bull">
+                <div class="bull-head">
+                    <div class="bull-horns">🟤🟤</div>
+                    <div class="bull-face">🐮</div>
+                </div>
+                <div class="bull-body-main">
+                    <div class="bull-spots"></div>
+                </div>
+                <div class="bull-legs">
+                    <div class="bull-leg"></div>
+                    <div class="bull-leg"></div>
+                    <div class="bull-leg"></div>
+                    <div class="bull-leg"></div>
+                </div>
+                <div class="bull-effect">💨💨</div>
+                <div class="bull-text">突進中！</div>
+            </div>
+        </div>
+
+        <div id="ui">
+            <div id="score">スコア: 0</div>
+            <div id="ole-gauge">熱狂度: 0%</div>
+            <div id="message">準備中...</div>
+        </div>
+
+        <div id="timing-bar">
+            </div>
+
+        <button id="action-button">マント (スペースキー)</button>
+        <button id="jump-button">ジャンプ (↑キー)</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
